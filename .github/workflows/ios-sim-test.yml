@@ -1,0 +1,73 @@
+name: ios-sim-test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project MorphHost.xcodeproj -scheme MorphHost -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO 2>&1 | tail -n 15
+      - name: Launch in iPhone simulator and screenshot
+        continue-on-error: true
+        run: |
+          mkdir -p docs/sim
+          xcrun simctl list runtimes > docs/sim/runtimes.txt
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; c=[(k,v) for k,l in d.items() if 'iOS' in k for v in l if v['name'].startswith('iPhone')]; pro=[x for x in c if 'Pro Max' in x[1]['name']] or c; print(pro[-1][1]['udid'])")
+          xcrun simctl list devices available | grep "$UDID" | tee docs/sim/device.txt
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find simbuild -name MorphHost.app -type d | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.example.MorphHost | tee docs/sim/launch.txt
+          sleep 5
+          xcrun simctl io "$UDID" screenshot docs/sim/launch.png
+          xcrun simctl terminate "$UDID" com.example.MorphHost || true
+      - name: Server smoke test on macOS (same server code)
+        continue-on-error: true
+        run: |
+          mkdir -p docs/sim /tmp/lib/.covers /tmp/smoke
+          head -c 1048576 /dev/urandom > "/tmp/lib/Test One.nes"
+          head -c 5000000 /dev/urandom > "/tmp/lib/Test Two.gba"
+          head -c 60000000 /dev/urandom > "/tmp/lib/Test Three.chd"
+          head -c 20000 /dev/urandom > "/tmp/lib/.covers/Test One.nes.webp"
+          echo ignored > /tmp/lib/readme.txt
+          cat > /tmp/smoke/main.swift <<'SWIFT'
+          import Foundation
+          let games = LibraryScanner.scan(root: URL(fileURLWithPath: CommandLine.arguments[1]))
+          let s = LibraryServer()
+          try s.start(port: 8787, games: games, baseHost: "127.0.0.1")
+          print("URL " + s.catalogURL(host: "127.0.0.1")); fflush(stdout)
+          RunLoop.main.run(until: Date().addingTimeInterval(80))
+          SWIFT
+          swiftc -o /tmp/smoke/smoke Sources/Catalog.swift Sources/HTTPServer.swift /tmp/smoke/main.swift 2>&1 | tail -n 20
+          /tmp/smoke/smoke /tmp/lib > /tmp/smoke/out.txt 2>&1 &
+          SP=$!
+          sleep 4
+          URL=$(sed -n 's/^URL //p' /tmp/smoke/out.txt)
+          {
+            echo "catalog url (token hidden): ${URL%/*}/<token>/catalog.json" | sed -E 's#/[0-9a-f]{32}/#/<token>/#'
+            echo "== check_catalog.py (validates schema and downloads every game fully, comparing byte counts)"
+            python3 tools/check_catalog.py "$URL" --fetch 2>&1 | sed -E 's#[0-9a-f]{32}#<token>#g'
+            echo "== wrong token"; curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8787/deadbeef/catalog.json"
+            echo "== catalog http status and content-type"; curl -s -D - -o /dev/null "$URL" | sed -E 's#[0-9a-f]{32}#<token>#g' | head -n 6
+            echo "== cover fetch bytes"; curl -s "${URL%catalog.json}c/0" | wc -c
+            echo "== catalog JSON"; curl -s "$URL" | python3 -m json.tool | sed -E 's#[0-9a-f]{32}#<token>#g'
+          } > docs/sim/server-test.txt 2>&1
+          cat docs/sim/server-test.txt
+          kill $SP || true
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add docs/sim
+          git commit -m "Simulator and server test results" || echo nothing
+          git push || echo push-failed
