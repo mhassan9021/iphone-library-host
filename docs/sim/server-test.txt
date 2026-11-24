@@ -4,27 +4,27 @@ OK Test One.nes 1048576 1048576
 OK Test Three.chd 60000000 60000000
 OK Test Two.gba 5000000 5000000
 {
-    "version": 1,
     "format": "morph-games-library",
+    "version": 1,
     "games": [
         {
-            "cover": "http://127.0.0.1:8787/<token>/c/0",
-            "url": "http://127.0.0.1:8787/<token>/g/0",
             "id": "g0",
+            "cover": "http://127.0.0.1:8787/<token>/c/0",
+            "name": "Test One.nes",
             "size": 1048576,
-            "name": "Test One.nes"
+            "url": "http://127.0.0.1:8787/<token>/g/0"
         },
         {
-            "name": "Test Three.chd",
-            "id": "g1",
             "url": "http://127.0.0.1:8787/<token>/g/1",
-            "size": 60000000
+            "id": "g1",
+            "size": 60000000,
+            "name": "Test Three.chd"
         },
         {
+            "id": "g2",
             "name": "Test Two.gba",
             "size": 5000000,
-            "url": "http://127.0.0.1:8787/<token>/g/2",
-            "id": "g2"
+            "url": "http://127.0.0.1:8787/<token>/g/2"
         }
     ]
 }
