@@ -1,67 +1,30 @@
-catalog url (token hidden): http://127.0.0.1:0/<token>/<token>/catalog.json
-== check_catalog.py (validates schema and downloads every game fully, comparing byte counts)
-Traceback (most recent call last):
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1335, in do_open
-    h.request(req.get_method(), req.selector, req.data, headers,
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-              encode_chunked=req.has_header('Transfer-encoding'))
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1398, in request
-    self._send_request(method, url, body, headers, encode_chunked)
-    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1444, in _send_request
-    self.endheaders(body, encode_chunked=encode_chunked)
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1393, in endheaders
-    self._send_output(message_body, encode_chunked=encode_chunked)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1153, in _send_output
-    self.send(msg)
-    ~~~~~~~~~^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1097, in send
-    self.connect()
-    ~~~~~~~~~~~~^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/client.py", line 1063, in connect
-    self.sock = self._create_connection(
-                ~~~~~~~~~~~~~~~~~~~~~~~^
-        (self.host,self.port), self.timeout, self.source_address)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 883, in create_connection
-    raise exceptions[0]
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 868, in create_connection
-    sock.connect(sa)
-    ~~~~~~~~~~~~^^^^
-OSError: [Errno 49] Can't assign requested address
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/runner/work/iphone-library-host/iphone-library-host/tools/check_catalog.py", line 59, in <module>
-    main()
-    ~~~~^^
-  File "/Users/runner/work/iphone-library-host/iphone-library-host/tools/check_catalog.py", line 46, in main
-    data = urllib.request.urlopen(src, timeout=15).read()
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 187, in urlopen
-    return opener.open(url, data, timeout)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 489, in open
-    response = self._open(req, data)
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 506, in _open
-    result = self._call_chain(self.handle_open, protocol, protocol +
-                              '_open', req)
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 466, in _call_chain
-    result = func(*args)
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1364, in http_open
-    return self.do_open(http.client.HTTPConnection, req)
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1338, in do_open
-    raise URLError(err)
-urllib.error.URLError: <urlopen error [Errno 49] Can't assign requested address>
-== wrong token
-404
-== catalog http status and content-type
-== cover fetch bytes
-       0
-== catalog JSON
-Expecting value: line 1 column 1 (char 0)
+address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
+catalog OK: 3 games
+OK Test One.nes 1048576 1048576
+OK Test Three.chd 60000000 60000000
+OK Test Two.gba 5000000 5000000
+{
+    "version": 1,
+    "format": "morph-games-library",
+    "games": [
+        {
+            "cover": "http://127.0.0.1:8787/<token>/c/0",
+            "url": "http://127.0.0.1:8787/<token>/g/0",
+            "id": "g0",
+            "size": 1048576,
+            "name": "Test One.nes"
+        },
+        {
+            "name": "Test Three.chd",
+            "id": "g1",
+            "url": "http://127.0.0.1:8787/<token>/g/1",
+            "size": 60000000
+        },
+        {
+            "name": "Test Two.gba",
+            "size": 5000000,
+            "url": "http://127.0.0.1:8787/<token>/g/2",
+            "id": "g2"
+        }
+    ]
+}

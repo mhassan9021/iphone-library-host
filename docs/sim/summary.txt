@@ -1,0 +1,5 @@
+PASS app launched and screenshots taken
+PASS address has port 8787
+PASS check_catalog schema + full download byte counts
+PASS wrong token gets 404
+PASS cover served 20000 bytes
