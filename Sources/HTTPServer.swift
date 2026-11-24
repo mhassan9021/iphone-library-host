@@ -19,12 +19,14 @@ final class LibraryServer {
         return bytes.map { String(format: "%02x", $0) }.joined()
     }
 
-    var port: UInt16 { listener?.port?.rawValue ?? 0 }
+    /// The configured port. (listener?.port is nil until the listener is ready, which showed as :0 in the address.)
+    private(set) var port: UInt16 = 8787
 
     func start(port: UInt16 = 8787, games: [ScannedGame], baseHost: String) throws {
         stop()
         token = LibraryServer.makeToken()
         self.games = games
+        self.port = port
         // Build the catalog first: if it fails, no listener is left running.
         let base = "http://\(baseHost):\(port)/\(token)"
         catalog = try LibraryScanner.catalogJSON(games: games, base: base)
