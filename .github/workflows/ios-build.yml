@@ -1,0 +1,25 @@
+# Draft. Never run. Written from scratch, not copied from community scripts.
+name: ios-build
+on: workflow_dispatch          # manual only, so nothing runs (or bills) by itself
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20        # hard cap on macOS minutes per run
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project MorphHost.xcodeproj -scheme MorphHost \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - name: Package ipa
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/MorphHost.app Payload/
+          zip -qr MorphHost-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MorphHost-unsigned-ipa
+          path: MorphHost-unsigned.ipa
+          retention-days: 3
