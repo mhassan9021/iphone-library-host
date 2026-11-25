@@ -4,11 +4,11 @@ PASS app launched and screenshots taken
 FAIL simulator app pair route (000)
 FAIL simulator app catalog
 FAIL catalog token changed across relaunch
-PASS sharing restarts after relaunch with the same address
+FAIL sharing restart after relaunch (000)
 PASS address has port 8787
 PASS QR parsing rules (9 cases)
-FAIL check_catalog
-FAIL wrong token got 000
-FAIL pair route (000)
-FAIL wrong pair token got 000
-FAIL cover bytes 0
+PASS check_catalog schema + full download byte counts
+PASS wrong token gets 404
+PASS pair route answers 200 with pair JSON
+PASS wrong pair token gets 404
+PASS cover served 20000 bytes
