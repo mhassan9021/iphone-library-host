@@ -1,0 +1,68 @@
+name: ios-build-check
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          xcodebuild -project MorphHost.xcodeproj -scheme MorphHost \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tail -n 40
+      - name: Package ipa
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/MorphHost.app Payload/
+          zip -qr MorphHost-unsigned.ipa Payload
+      - name: Inspect ipa and persist full output
+        if: always()
+        run: |
+          rm -rf docs/build && mkdir -p docs/build
+          O=docs/build/inspect.txt
+          APP=Payload/MorphHost.app
+          {
+            echo "== source commit"; git rev-parse HEAD
+            echo "== sha256"; shasum -a 256 MorphHost-unsigned.ipa
+            echo "== zip test"; unzip -tq MorphHost-unsigned.ipa
+            echo "== zip listing"; unzip -l MorphHost-unsigned.ipa | head -40
+            echo "== Info.plist"; plutil -p $APP/Info.plist
+            echo "== binary"; file $APP/MorphHost; lipo -archs $APP/MorphHost
+            echo "== build platform"; vtool -show-build $APP/MorphHost
+            echo "== signature"; codesign -dv $APP 2>&1; ls $APP/_CodeSignature 2>&1; ls $APP/embedded.mobileprovision 2>&1
+          } > $O 2>&1 || true
+          CAM=$(plutil -extract NSCameraUsageDescription raw $APP/Info.plist 2>&1)
+          LAN=$(plutil -extract NSLocalNetworkUsageDescription raw $APP/Info.plist 2>&1)
+          echo "== usage strings" >> $O; echo "camera: $CAM" >> $O; echo "local network: $LAN" >> $O
+          echo "== simulator-only strings in device binary (count; 0 expected)" >> $O
+          echo "SELFCHECK: $(strings -a $APP/MorphHost | grep -c SELFCHECK || true)" >> $O
+          echo "selfcheck.txt: $(strings -a $APP/MorphHost | grep -c 'selfcheck.txt' || true)" >> $O
+          echo "morph-test-library seed marker: $(strings -a $APP/MorphHost | grep -ci 'seedSimulator\|simulatorPairToken' || true)" >> $O
+          echo "== shared server strings in device binary (present expected)" >> $O
+          echo "previous listener down: $(strings -a $APP/MorphHost | grep -c 'previous listener down' || true)" >> $O
+          echo "morph-library-pair: $(strings -a $APP/MorphHost | grep -c 'morph-games-library-pair' || true)" >> $O
+          echo "== gate results" >> $O
+          grep -q 'arm64' <(lipo -archs $APP/MorphHost) && echo "PASS arm64" >> $O || echo "FAIL arm64" >> $O
+          vtool -show-build $APP/MorphHost 2>&1 | grep -qi 'platform IOS$' && echo "PASS platform IOS (device)" >> $O || echo "FAIL platform IOS (device)" >> $O
+          [ -n "$CAM" ] && ! echo "$CAM" | grep -qi 'no value\|error' && echo "PASS camera usage string" >> $O || echo "FAIL camera usage string" >> $O
+          [ -n "$LAN" ] && ! echo "$LAN" | grep -qi 'no value\|error' && echo "PASS local network usage string" >> $O || echo "FAIL local network usage string" >> $O
+          codesign -dv $APP 2>&1 | grep -qi 'not signed' && echo "PASS unsigned" >> $O || echo "FAIL unsigned (see signature section)" >> $O
+          [ "$(strings -a $APP/MorphHost | grep -c SELFCHECK || true)" = "0" ] && echo "PASS no SELFCHECK strings in device binary" >> $O || echo "FAIL SELFCHECK strings present in device binary" >> $O
+          cat $O
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MorphHost-unsigned-ipa-3
+          path: MorphHost-unsigned.ipa
+          retention-days: 3
+      - name: Save inspect output to the repo
+        if: always()
+        run: |
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add docs/build
+          git commit -m "Build inspect output" || echo nothing
+          git push || echo push-failed
