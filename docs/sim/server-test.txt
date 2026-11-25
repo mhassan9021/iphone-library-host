@@ -1,30 +1,40 @@
 address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
+PASS valid TV QR parses
+PASS wrong host rejected
+PASS plain http rejected
+PASS wrong version rejected
+PASS public TV address rejected
+PASS uppercase token rejected
+PASS missing token rejected
+PASS query string rejected
+PASS unknown field rejected
 catalog OK: 3 games
 OK Test One.nes 1048576 1048576
 OK Test Three.chd 60000000 60000000
 OK Test Two.gba 5000000 5000000
+{"format":"morph-games-library-pair","version":1,"token":"<token>","path":"/<token>/catalog.json"}
 {
-    "format": "morph-games-library",
-    "version": 1,
     "games": [
         {
-            "id": "g0",
+            "url": "http://127.0.0.1:8787/<token>/g/0",
             "cover": "http://127.0.0.1:8787/<token>/c/0",
-            "name": "Test One.nes",
+            "id": "g0",
             "size": 1048576,
-            "url": "http://127.0.0.1:8787/<token>/g/0"
+            "name": "Test One.nes"
         },
         {
-            "url": "http://127.0.0.1:8787/<token>/g/1",
-            "id": "g1",
+            "name": "Test Three.chd",
             "size": 60000000,
-            "name": "Test Three.chd"
+            "url": "http://127.0.0.1:8787/<token>/g/1",
+            "id": "g1"
         },
         {
             "id": "g2",
+            "url": "http://127.0.0.1:8787/<token>/g/2",
             "name": "Test Two.gba",
-            "size": 5000000,
-            "url": "http://127.0.0.1:8787/<token>/g/2"
+            "size": 5000000
         }
-    ]
+    ],
+    "format": "morph-games-library",
+    "version": 1
 }
