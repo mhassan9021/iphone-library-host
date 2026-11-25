@@ -1,0 +1,91 @@
+== source commit
+620990bc9d3c542d4b37db886ca7f4f3c1f52af5
+== sha256
+4108047ecf581c4addad6091bfa8e0e4001a3781d47e27e5b1860d10f1c89810  MorphHost-unsigned.ipa
+== zip test
+No errors detected in compressed data of MorphHost-unsigned.ipa.
+== zip listing
+Archive:  MorphHost-unsigned.ipa
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  11-25-2026 22:43   Payload/
+        0  11-25-2026 22:43   Payload/MorphHost.app/
+   389904  11-25-2026 22:43   Payload/MorphHost.app/MorphHost
+     1111  11-25-2026 22:43   Payload/MorphHost.app/Info.plist
+        8  11-25-2026 22:43   Payload/MorphHost.app/PkgInfo
+---------                     -------
+   391023                     5 files
+== Info.plist
+{
+  "BuildMachineOSBuild" => "25G332"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Library Host"
+  "CFBundleExecutable" => "MorphHost"
+  "CFBundleIdentifier" => "com.example.MorphHost"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MorphHost"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "MinimumOSVersion" => "16.0"
+  "NSCameraUsageDescription" => "Scans the QR code the TV shows, so the library connects without typing the address."
+  "NSLocalNetworkUsageDescription" => "Shares your game files with your TV on your home Wi-Fi."
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+}
+== binary
+Payload/MorphHost.app/MorphHost: Mach-O 64-bit executable arm64
+arm64
+== build platform
+Payload/MorphHost.app/MorphHost:
+Load command 11
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform IOS
+    minos 16.0
+      sdk 26.5
+   ntools 1
+     tool LD
+  version 1267.0
+== signature
+Payload/MorphHost.app: code object is not signed at all
+ls: Payload/MorphHost.app/_CodeSignature: No such file or directory
+ls: Payload/MorphHost.app/embedded.mobileprovision: No such file or directory
+== usage strings
+camera: Scans the QR code the TV shows, so the library connects without typing the address.
+local network: Shares your game files with your TV on your home Wi-Fi.
+== simulator-only strings in device binary (count; 0 expected)
+SELFCHECK: 0
+selfcheck.txt: 0
+morph-test-library seed marker: 0
+== shared server strings in device binary (present expected)
+previous listener down: 1
+morph-library-pair: 1
+== gate results
+PASS arm64
+PASS platform IOS (device)
+PASS camera usage string
+PASS local network usage string
+PASS unsigned
+PASS no SELFCHECK strings in device binary
