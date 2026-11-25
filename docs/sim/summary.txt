@@ -1,8 +1,10 @@
+PASS Info.plist carries camera usage string
+PASS Info.plist carries local network usage string
 PASS app launched and screenshots taken
+FAIL simulator app pair route (404)
+FAIL simulator app catalog
+FAIL catalog token changed across relaunch
+FAIL sharing restart after relaunch (404)
 PASS address has port 8787
 PASS QR parsing rules (9 cases)
-PASS check_catalog schema + full download byte counts
-PASS wrong token gets 404
-PASS pair route answers 200 with pair JSON
-PASS wrong pair token gets 404
-PASS cover served 20000 bytes
+FAIL check_catalog

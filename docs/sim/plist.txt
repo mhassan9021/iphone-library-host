@@ -1,0 +1,35 @@
+{
+  "BuildMachineOSBuild" => "25G332"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Library Host"
+  "CFBundleExecutable" => "MorphHost"
+  "CFBundleIdentifier" => "com.example.MorphHost"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MorphHost"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneSimulator"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphonesimulator"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphonesimulator26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "MinimumOSVersion" => "16.0"
+  "NSCameraUsageDescription" => "Scans the QR code the TV shows, so the library connects without typing the address."
+  "NSLocalNetworkUsageDescription" => "Shares your game files with your TV on your home Wi-Fi."
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+  }
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+}
