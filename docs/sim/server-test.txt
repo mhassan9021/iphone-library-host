@@ -1,7 +1,6 @@
-persisted token length after first launch: 0
-simulator app pair route, first launch: HTTP 404
+pair route first launch: HTTP 000, catalog token length 0
 
-simulator app pair route, after relaunch: HTTP 404
+pair route after relaunch: HTTP 200, catalog token length 32
 address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
 PASS valid TV QR parses
 PASS wrong host rejected
@@ -42,3 +41,4 @@ Traceback (most recent call last):
   File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1338, in do_open
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno 61] Connection refused>
+
