@@ -1,8 +1,9 @@
-sim runtime IP candidates: none
-sim app base address: unreachable
-pair route first launch: HTTP 000, catalog token length 0
-
-pair route after relaunch: HTTP 000, catalog token length 0
+app container: /Users/runner/Library/Developer/CoreSimulator/Devices/9F55FD9F-7E9D-4300-A091-DDFE04742DC4/data/Containers/Data/Application/0175E8E6-874C-49C7-A4F9-E4A55AA59439
+host-to-sim probe (control, not gated): 000
+self-check ok counts after relaunch: pair=0
+0 catalog=0
+0 file=0
+0
 smoke process alive after start
 address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
 PASS valid TV QR parses
@@ -23,23 +24,23 @@ OK Test Two.gba 5000000 5000000
     "version": 1,
     "games": [
         {
-            "id": "g0",
             "name": "Test One.nes",
+            "id": "g0",
             "cover": "http://127.0.0.1:8787/<token>/c/0",
             "url": "http://127.0.0.1:8787/<token>/g/0",
             "size": 1048576
         },
         {
             "size": 60000000,
-            "url": "http://127.0.0.1:8787/<token>/g/1",
             "id": "g1",
+            "url": "http://127.0.0.1:8787/<token>/g/1",
             "name": "Test Three.chd"
         },
         {
+            "name": "Test Two.gba",
             "id": "g2",
             "size": 5000000,
-            "url": "http://127.0.0.1:8787/<token>/g/2",
-            "name": "Test Two.gba"
+            "url": "http://127.0.0.1:8787/<token>/g/2"
         }
     ],
     "format": "morph-games-library"
