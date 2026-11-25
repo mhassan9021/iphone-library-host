@@ -1,3 +1,5 @@
+sim runtime IP candidates: none
+sim app base address: unreachable
 pair route first launch: HTTP 000, catalog token length 0
 
 pair route after relaunch: HTTP 000, catalog token length 0
@@ -18,27 +20,27 @@ OK Test Three.chd 60000000 60000000
 OK Test Two.gba 5000000 5000000
 {"format":"morph-games-library-pair","version":1,"token":"<token>","path":"/<token>/catalog.json"}
 {
+    "version": 1,
     "games": [
         {
-            "url": "http://127.0.0.1:8787/<token>/g/0",
-            "size": 1048576,
+            "id": "g0",
             "name": "Test One.nes",
             "cover": "http://127.0.0.1:8787/<token>/c/0",
-            "id": "g0"
+            "url": "http://127.0.0.1:8787/<token>/g/0",
+            "size": 1048576
         },
         {
-            "name": "Test Three.chd",
-            "id": "g1",
             "size": 60000000,
-            "url": "http://127.0.0.1:8787/<token>/g/1"
+            "url": "http://127.0.0.1:8787/<token>/g/1",
+            "id": "g1",
+            "name": "Test Three.chd"
         },
         {
             "id": "g2",
+            "size": 5000000,
             "url": "http://127.0.0.1:8787/<token>/g/2",
-            "name": "Test Two.gba",
-            "size": 5000000
+            "name": "Test Two.gba"
         }
     ],
-    "format": "morph-games-library",
-    "version": 1
+    "format": "morph-games-library"
 }
