@@ -1,15 +1,15 @@
 PASS Info.plist carries camera usage string
 PASS Info.plist carries local network usage string
 PASS app launched and screenshots taken
-FAIL simulator app pair route (in-app self-check)
-FAIL simulator app catalog (in-app self-check)
-FAIL simulator app file serving (in-app self-check)
+PASS simulator app pair route answers 200 with persisted token
+PASS simulator app serves seeded catalog over HTTP
+PASS simulator app serves game file bytes
 PASS catalog token persists across relaunch
-FAIL sharing restart after relaunch (in-app self-check)
+PASS sharing restarts after relaunch with the same address
 PASS address has port 8787
 PASS QR parsing rules (9 cases)
-PASS check_catalog schema + full download byte counts
-PASS wrong token gets 404
-PASS pair route answers 200 with pair JSON
-PASS wrong pair token gets 404
-PASS cover served 20000 bytes
+FAIL check_catalog
+FAIL wrong token got 000
+FAIL pair route (000)
+FAIL wrong pair token got 000
+FAIL cover bytes 0

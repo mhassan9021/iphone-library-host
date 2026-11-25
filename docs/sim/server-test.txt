@@ -1,9 +1,6 @@
-app container: /Users/runner/Library/Developer/CoreSimulator/Devices/9F55FD9F-7E9D-4300-A091-DDFE04742DC4/data/Containers/Data/Application/0175E8E6-874C-49C7-A4F9-E4A55AA59439
-host-to-sim probe (control, not gated): 000
-self-check ok counts after relaunch: pair=0
-0 catalog=0
-0 file=0
-0
+app container: /Users/runner/Library/Developer/CoreSimulator/Devices/0BF273CD-70D1-4646-BE79-A0E7EF224D18/data/Containers/Data/Application/64DE75F4-E264-40E4-9D65-B96363CD22F8
+host-to-sim probe (control, not gated): 404
+self-check ok counts after relaunch: pair=2 catalog=2 file=2
 smoke process alive after start
 address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
 PASS valid TV QR parses
@@ -15,33 +12,34 @@ PASS uppercase token rejected
 PASS missing token rejected
 PASS query string rejected
 PASS unknown field rejected
-catalog OK: 3 games
-OK Test One.nes 1048576 1048576
-OK Test Three.chd 60000000 60000000
-OK Test Two.gba 5000000 5000000
-{"format":"morph-games-library-pair","version":1,"token":"<token>","path":"/<token>/catalog.json"}
-{
-    "version": 1,
-    "games": [
-        {
-            "name": "Test One.nes",
-            "id": "g0",
-            "cover": "http://127.0.0.1:8787/<token>/c/0",
-            "url": "http://127.0.0.1:8787/<token>/g/0",
-            "size": 1048576
-        },
-        {
-            "size": 60000000,
-            "id": "g1",
-            "url": "http://127.0.0.1:8787/<token>/g/1",
-            "name": "Test Three.chd"
-        },
-        {
-            "name": "Test Two.gba",
-            "id": "g2",
-            "size": 5000000,
-            "url": "http://127.0.0.1:8787/<token>/g/2"
-        }
-    ],
-    "format": "morph-games-library"
-}
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 868, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 61] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/runner/work/iphone-library-host/iphone-library-host/tools/check_catalog.py", line 59, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/iphone-library-host/iphone-library-host/tools/check_catalog.py", line 46, in main
+    data = urllib.request.urlopen(src, timeout=15).read()
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1364, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/urllib/request.py", line 1338, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 61] Connection refused>
+

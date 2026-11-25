@@ -1,3 +1,9 @@
-2026-11-25T22:03:50Z SERVER listener ready on port 8787
-2026-11-25T22:03:50Z SERVER listener failed: POSIXErrorCode(rawValue: 48): Address already in use
-2026-11-25T22:03:52Z SELFCHECK token <token>
+2026-11-25T22:17:33Z SERVER listener starting on port 8787
+2026-11-25T22:17:33Z SERVER listener ready on port 8787
+2026-11-25T22:17:33Z SERVER previous listener down; port free
+2026-11-25T22:17:33Z SERVER listener starting on port 8787
+2026-11-25T22:17:33Z SERVER listener ready on port 8787
+2026-11-25T22:17:35Z SELFCHECK token <token>
+2026-11-25T22:17:35Z SELFCHECK pair 200 ok
+2026-11-25T22:17:35Z SELFCHECK catalog 200 ok
+2026-11-25T22:17:35Z SELFCHECK file 200 bytes=4096 ok
