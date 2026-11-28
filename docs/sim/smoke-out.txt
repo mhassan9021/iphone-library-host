@@ -7,6 +7,6 @@ PASS uppercase token rejected
 PASS missing token rejected
 PASS query string rejected
 PASS unknown field rejected
-LOG listener starting on port 8787
 URL http://127.0.0.1:8787/<token>/catalog.json
+LOG listener starting on port 8787
 LOG listener ready on port 8787

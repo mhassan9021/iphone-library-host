@@ -1,3 +1,3 @@
 listeners on 8787 after readiness poll:
-COMMAND  PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
-smoke   9528 runner    4u  IPv6 0x304af9a91a07a68e      0t0  TCP *:8787 (LISTEN)
+COMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+smoke   10186 runner    4u  IPv6 0xc96e9fefb596d4ff      0t0  TCP *:8787 (LISTEN)
