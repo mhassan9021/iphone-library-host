@@ -1,0 +1,31 @@
+name: publish-ipa
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          xcodebuild -project MorphHost.xcodeproj -scheme MorphHost \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tail -n 40
+      - name: Package ipa
+        run: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/MorphHost.app Payload/
+          zip -qr MorphHost-unsigned.ipa Payload
+          shasum -a 256 MorphHost-unsigned.ipa
+      - name: Publish IPA as a private release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ipa-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create ipa-latest MorphHost-unsigned.ipa \
+            --title "MorphHost unsigned IPA" \
+            --notes "Unsigned IPA built from ${{ github.sha }}. Re-sign with Sideloadly using a free Apple ID."
