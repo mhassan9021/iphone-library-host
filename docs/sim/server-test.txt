@@ -1,7 +1,7 @@
-app container: /Users/runner/Library/Developer/CoreSimulator/Devices/9F55FD9F-7E9D-4300-A091-DDFE04742DC4/data/Containers/Data/Application/2C562714-52AA-4404-8BEE-702AB2357817
+app container: /Users/runner/Library/Developer/CoreSimulator/Devices/9F55FD9F-7E9D-4300-A091-DDFE04742DC4/data/Containers/Data/Application/871BEC41-4933-45D0-9C8E-9F47888A8530
 host-to-sim probe (control, not gated): 404
 self-check ok counts after relaunch: pair=2 catalog=2 file=2
-smoke readiness (catalog 200 within 20s): yes after 2 polls
+smoke readiness (catalog 200 within 20s): yes after 1 polls
 smoke process alive after start
 address shown by the app code: http://127.0.0.1:8787/<token>/catalog.json
 PASS valid TV QR parses
@@ -22,23 +22,23 @@ OK Test Two.gba 5000000 5000000
     "version": 1,
     "games": [
         {
-            "id": "g0",
             "name": "Test One.nes",
-            "cover": "http://127.0.0.1:8787/<token>/c/0",
             "url": "http://127.0.0.1:8787/<token>/g/0",
+            "id": "g0",
+            "cover": "http://127.0.0.1:8787/<token>/c/0",
             "size": 1048576
         },
         {
-            "id": "g1",
             "size": 60000000,
             "url": "http://127.0.0.1:8787/<token>/g/1",
-            "name": "Test Three.chd"
+            "name": "Test Three.chd",
+            "id": "g1"
         },
         {
             "size": 5000000,
+            "url": "http://127.0.0.1:8787/<token>/g/2",
             "id": "g2",
-            "name": "Test Two.gba",
-            "url": "http://127.0.0.1:8787/<token>/g/2"
+            "name": "Test Two.gba"
         }
     ],
     "format": "morph-games-library"

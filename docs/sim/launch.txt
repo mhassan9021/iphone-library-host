@@ -1,2 +1,2 @@
-com.example.MorphHost: 5173
-com.example.MorphHost: 7279
+com.example.MorphHost: 5487
+com.example.MorphHost: 7932
